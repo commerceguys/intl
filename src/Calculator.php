@@ -164,9 +164,16 @@ final class Calculator
         $number_parts = explode('.', $number);
         $decimals = !empty($number_parts[1]) ? $number_parts[1] : '0';
         $relevant_decimal = $decimals[$precision] ?? 0;
+        // The value is an exact half (a tie) only when the relevant decimal is
+        // a 5 with no further non-zero digits. If any non-zero digit follows,
+        // the value lies strictly past the halfway point and must be rounded
+        // away from zero regardless of the chosen half rounding mode.
+        $has_remainder = rtrim(substr($decimals, $precision + 1), '0') !== '';
         if ($relevant_decimal < 5) {
             $number = $rounded_down;
-        } elseif ($relevant_decimal == 5) {
+        } elseif ($relevant_decimal > 5 || $has_remainder) {
+            $number = $rounded_up;
+        } else {
             if ($mode == PHP_ROUND_HALF_UP) {
                 $number = $rounded_up;
             } elseif ($mode == PHP_ROUND_HALF_DOWN) {
@@ -178,8 +185,6 @@ final class Calculator
                 $integer = bcmul($rounded_up, pow(10, $precision), 0);
                 $number = bcmod($integer, '2') != 0 ? $rounded_up : $rounded_down;
             }
-        } elseif ($relevant_decimal > 5) {
-            $number = $rounded_up;
         }
 
         return $number;
