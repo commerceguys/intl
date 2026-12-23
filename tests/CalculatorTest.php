@@ -101,6 +101,28 @@ final class CalculatorTest extends TestCase
             ['1.54', 1, PHP_ROUND_HALF_ODD, '1.5'],
             ['-1.55', 1, PHP_ROUND_HALF_ODD, '-1.5'],
             ['-1.54', 1, PHP_ROUND_HALF_ODD, '-1.5'],
+
+            // A 5 at the rounding position followed by more non-zero digits is
+            // not a tie: the value is strictly past the halfway point and must
+            // be rounded away from zero for every half rounding mode.
+            ['1.2551', 1, PHP_ROUND_HALF_UP, '1.3'],
+            ['1.2551', 1, PHP_ROUND_HALF_DOWN, '1.3'],
+            ['1.2551', 1, PHP_ROUND_HALF_EVEN, '1.3'],
+            ['1.2551', 1, PHP_ROUND_HALF_ODD, '1.3'],
+
+            ['-1.2551', 1, PHP_ROUND_HALF_DOWN, '-1.3'],
+            ['-1.2551', 1, PHP_ROUND_HALF_EVEN, '-1.3'],
+
+            ['2.5001', 0, PHP_ROUND_HALF_DOWN, '3'],
+            ['2.5001', 0, PHP_ROUND_HALF_EVEN, '3'],
+
+            // 2.35 rounds to the even neighbour 2.4 with HALF_ODD, but 2.3551
+            // is not a tie and rounds up to 2.4 regardless.
+            ['2.3551', 1, PHP_ROUND_HALF_ODD, '2.4'],
+
+            // A true tie (trailing zeroes only) still follows the mode.
+            ['1.2500', 1, PHP_ROUND_HALF_DOWN, '1.2'],
+            ['1.2500', 1, PHP_ROUND_HALF_UP, '1.3'],
         ];
         foreach ($rounding_data as $item) {
             $this->assertEquals($item[3], Calculator::round($item[0], $item[1], $item[2]));
