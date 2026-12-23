@@ -79,6 +79,17 @@ function generate_languages()
     // This reduces the language list from about 515 to about 185 languages.
     $allowedLanguages = scandir($localeDirectory);
     $allowedLanguages = array_merge($allowedLanguages, ['iu', 'wa']);
+    // CLDR 49 stopped shipping locales below basic coverage. Keep their names,
+    // so that existing language codes don't become unknown.
+    $allowedLanguages = array_merge($allowedLanguages, [
+        'aa', 'ab', 'an', 'ann', 'arn', 'bal', 'bew', 'bgn', 'blt', 'bqi',
+        'bss', 'byn', 'cad', 'cch', 'cho', 'cic', 'co', 'dv', 'frr', 'gez',
+        'gn', 'hnj', 'ht', 'io', 'jbo', 'kaa', 'kaj', 'kcg', 'ken', 'kpe',
+        'la', 'ltg', 'lzz', 'mdf', 'mic', 'moh', 'mus', 'myv', 'nr', 'nv',
+        'ny', 'oka', 'osa', 'pap', 'pi', 'pis', 'rhg', 'rif', 'sdh', 'sgs',
+        'sid', 'sma', 'smj', 'sms', 'ss', 'ssy', 'tig', 'tpi', 'trv', 'trw',
+        'ts', 've', 'wal', 'wbp',
+    ]);
     $allowedLanguages = array_diff($allowedLanguages, ['eo', 'ia', 'vo', 'cu', 'gv', 'prg', 'und']);
     // Languages that are untranslated in most locales (as of CLDR v34).
     $allowedLanguages = array_diff($allowedLanguages, ['ccp', 'fa-AF']);

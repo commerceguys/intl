@@ -69,13 +69,11 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
     protected function getDefinitions(): array
     {
         return [
-            'aa' => [
+            'ady' => [
                 'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'ab' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
+                'decimal_separator' => ',',
+                'grouping_separator' => ' ',
             ],
             'af' => [
                 'decimal_separator' => ',',
@@ -89,18 +87,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
             ],
             'ak' => [],
             'am' => [],
-            'an' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'ann' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'apc' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'ar' => [
                 'currency_pattern' => '‏#,##0.00 ¤;‏-#,##0.00 ¤',
                 'accounting_currency_pattern' => '؜#,##0.00¤;(؜#,##0.00¤)',
@@ -354,10 +340,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'minus_sign' => '؜-',
                 'percent_sign' => '٪؜',
             ],
-            'arn' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'as' => [
                 'numbering_system' => 'beng',
                 'decimal_pattern' => '#,##,##0.###',
@@ -380,16 +362,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'decimal_separator' => ',',
                 'grouping_separator' => '.',
             ],
-            'az-Arab' => [
-                'numbering_system' => 'arabext',
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-                'decimal_separator' => '٫',
-                'grouping_separator' => '٬',
-                'plus_sign' => '‎+‎',
-                'minus_sign' => '‎-‎',
-                'percent_sign' => '٪',
-            ],
             'az-Cyrl' => [
                 'currency_pattern' => '#,##0.00 ¤',
                 'accounting_currency_pattern' => '#,##0.00 ¤',
@@ -399,11 +371,8 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
             'ba' => [
                 'currency_pattern' => '#,##0.00 ¤',
                 'accounting_currency_pattern' => '#,##0.00 ¤',
+                'decimal_separator' => ',',
                 'grouping_separator' => ' ',
-            ],
-            'bal' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
             ],
             'bal-Latn' => [
                 'currency_pattern' => '¤ #,##0.00',
@@ -424,10 +393,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'grouping_separator' => ' ',
             ],
             'bem' => [],
-            'bew' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'bez' => [
                 'currency_pattern' => '#,##0.00¤',
                 'accounting_currency_pattern' => '#,##0.00¤',
@@ -443,16 +408,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00',
             ],
-            'bgn' => [
-                'numbering_system' => 'arabext',
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-                'decimal_separator' => '٫',
-                'grouping_separator' => '٬',
-                'plus_sign' => '‎+‎',
-                'minus_sign' => '‎-‎',
-                'percent_sign' => '٪',
-            ],
             'bho' => [
                 'numbering_system' => 'deva',
                 'accounting_currency_pattern' => '¤#,##0.00',
@@ -462,11 +417,7 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'currency_pattern' => '¤ #,##0.00;¤ -#,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00;¤ -#,##0.00',
                 'decimal_separator' => ',',
-                'grouping_separator' => ' ',
-            ],
-            'blt' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
+                'grouping_separator' => ' ',
             ],
             'bn' => [
                 'numbering_system' => 'beng',
@@ -475,16 +426,12 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'accounting_currency_pattern' => '#,##,##0.00¤;(#,##,##0.00¤)',
             ],
             'bn-IN' => [
-                'numbering_system' => 'beng',
                 'decimal_pattern' => '#,##,##0.###',
+                'percent_pattern' => '#,##,##0%',
                 'currency_pattern' => '¤#,##,##0.00',
                 'accounting_currency_pattern' => '¤#,##,##0.00;(¤#,##,##0.00)',
             ],
             'bo' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'bqi' => [
                 'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00',
             ],
@@ -512,10 +459,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'decimal_separator' => ',',
                 'grouping_separator' => '.',
             ],
-            'bss' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'bua' => [
                 'percent_pattern' => '#,##0 %',
                 'currency_pattern' => '#,##0.00 ¤',
@@ -529,14 +472,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'accounting_currency_pattern' => '#,##0.00 ¤;(#,##0.00 ¤)',
                 'decimal_separator' => ',',
                 'grouping_separator' => '.',
-            ],
-            'cad' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'cch' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
             ],
             'ccp' => [
                 'decimal_pattern' => '#,##,##0.###',
@@ -553,15 +488,7 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
             'cgg' => [
                 'accounting_currency_pattern' => '¤#,##0.00',
             ],
-            'cho' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'chr' => [],
-            'cic' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'ckb' => [
                 'numbering_system' => 'arab',
                 'percent_pattern' => '#,##0 %',
@@ -573,14 +500,7 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'minus_sign' => '‏-',
                 'percent_sign' => '٪',
             ],
-            'co' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'cop' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
+            'cop' => [],
             'cs' => [
                 'percent_pattern' => '#,##0 %',
                 'currency_pattern' => '#,##0.00 ¤',
@@ -650,10 +570,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'decimal_separator' => ',',
                 'grouping_separator' => ' ',
             ],
-            'dv' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'dz' => [
                 'decimal_pattern' => '#,##,##0.###',
                 'percent_pattern' => '#,##,##0 %',
@@ -716,10 +632,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'accounting_currency_pattern' => '#,##0.00 ¤',
                 'decimal_separator' => ',',
                 'grouping_separator' => '.',
-            ],
-            'en-Dsrt' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
             ],
             'en-EE' => [
                 'currency_pattern' => '#,##0.00 ¤',
@@ -839,10 +751,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'decimal_separator' => ',',
                 'grouping_separator' => ' ',
             ],
-            'en-Shaw' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'en-UA' => [
                 'currency_pattern' => '#,##0.00 ¤',
                 'accounting_currency_pattern' => '#,##0.00 ¤',
@@ -950,7 +858,7 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
             'fa' => [
                 'numbering_system' => 'arabext',
                 'currency_pattern' => '‎¤#,##0.00',
-                'accounting_currency_pattern' => '‎¤ #,##0.00;‎(¤ #,##0.00)',
+                'accounting_currency_pattern' => '#,##0.00 ¤;(#,##0.00 ¤)',
                 'decimal_separator' => '٫',
                 'grouping_separator' => '٬',
                 'plus_sign' => '‎+',
@@ -1019,10 +927,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'decimal_separator' => ',',
                 'grouping_separator' => '.',
             ],
-            'frr' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'fur' => [
                 'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00',
@@ -1041,20 +945,12 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'accounting_currency_pattern' => '¤ #,##0.00',
             ],
             'gd' => [],
-            'gez' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'gl' => [
                 'percent_pattern' => '#,##0 %',
                 'currency_pattern' => '#,##0.00 ¤',
                 'accounting_currency_pattern' => '#,##0.00 ¤;(#,##0.00 ¤)',
                 'decimal_separator' => ',',
-                'grouping_separator' => '.',
-            ],
-            'gn' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
+                'grouping_separator' => ' ',
             ],
             'gsw' => [
                 'percent_pattern' => '#,##0 %',
@@ -1089,10 +985,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'currency_pattern' => '¤#,##,##0.00',
                 'accounting_currency_pattern' => '¤#,##,##0.00',
             ],
-            'hnj' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'hr' => [
                 'percent_pattern' => '#,##0 %',
                 'currency_pattern' => '#,##0.00 ¤',
@@ -1107,13 +999,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'accounting_currency_pattern' => '#,##0.00 ¤',
                 'decimal_separator' => ',',
                 'grouping_separator' => '.',
-            ],
-            'ht' => [
-                'percent_pattern' => '#,##0 %',
-                'currency_pattern' => '#,##0.00 ¤',
-                'accounting_currency_pattern' => '#,##0.00 ¤;(#,##0.00 ¤)',
-                'decimal_separator' => ',',
-                'grouping_separator' => ' ',
             ],
             'hu' => [
                 'currency_pattern' => '#,##0.00 ¤',
@@ -1143,10 +1028,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00',
             ],
-            'io' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'is' => [
                 'currency_pattern' => '#,##0.00 ¤',
                 'accounting_currency_pattern' => '#,##0.00 ¤',
@@ -1164,19 +1045,7 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'accounting_currency_pattern' => '¤ #,##0.00;¤-#,##0.00',
                 'grouping_separator' => '\'',
             ],
-            'iu' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'iu-Latn' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'ja' => [],
-            'jbo' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'jgo' => [
                 'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00',
@@ -1192,28 +1061,18 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'decimal_separator' => ',',
                 'grouping_separator' => ' ',
             ],
-            'kaa' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'kaa-Latn' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'kab' => [
                 'currency_pattern' => '#,##0.00¤',
                 'accounting_currency_pattern' => '#,##0.00¤',
                 'decimal_separator' => ',',
                 'grouping_separator' => ' ',
             ],
-            'kaj' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'kam' => [],
-            'kcg' => [
+            'kbd' => [
                 'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00',
+                'decimal_separator' => ',',
+                'grouping_separator' => ' ',
             ],
             'kde' => [],
             'kea' => [
@@ -1223,10 +1082,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'grouping_separator' => ' ',
             ],
             'kek' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'ken' => [
                 'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00',
             ],
@@ -1249,8 +1104,9 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'grouping_separator' => ' ',
             ],
             'kk-Arab' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
+                'currency_pattern' => '#,##0.00¤',
+                'accounting_currency_pattern' => '#,##0.00¤;(#,##0.00¤)',
+                'grouping_separator' => ' ',
             ],
             'kkj' => [
                 'currency_pattern' => '¤ #,##0.00',
@@ -1280,10 +1136,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'decimal_pattern' => '#,##,##0.###',
                 'currency_pattern' => '¤#,##,##0.00',
                 'accounting_currency_pattern' => '¤#,##,##0.00',
-            ],
-            'kpe' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
             ],
             'ks' => [
                 'numbering_system' => 'arabext',
@@ -1323,10 +1175,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'decimal_separator' => ',',
                 'grouping_separator' => '.',
             ],
-            'ku-Arab' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'kw' => [
                 'accounting_currency_pattern' => '¤#,##0.00',
             ],
@@ -1355,10 +1203,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'decimal_separator' => ',',
                 'grouping_separator' => ' ',
             ],
-            'la' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'lag' => [
                 'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00',
@@ -1376,7 +1220,7 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
             ],
             'lij' => [
                 'currency_pattern' => '#,##0.00 ¤',
-                'accounting_currency_pattern' => '#,##0.00 ¤',
+                'accounting_currency_pattern' => '#,##0.00 ¤;(#,##0.00 ¤)',
                 'decimal_separator' => ',',
                 'grouping_separator' => '.',
             ],
@@ -1426,10 +1270,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'grouping_separator' => ' ',
                 'minus_sign' => '−',
             ],
-            'ltg' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'lu' => [
                 'currency_pattern' => '#,##0.00¤',
                 'accounting_currency_pattern' => '#,##0.00¤',
@@ -1450,19 +1290,11 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'decimal_separator' => ',',
                 'grouping_separator' => ' ',
             ],
-            'lzz' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'mai' => [
                 'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00',
             ],
             'mas' => [],
-            'mdf' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'mer' => [],
             'mfe' => [
                 'currency_pattern' => '¤ #,##0.00',
@@ -1483,15 +1315,7 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00',
             ],
-            'mhn' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'mi' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'mic' => [
                 'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00',
             ],
@@ -1506,23 +1330,8 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00',
             ],
-            'mn-Mong' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'mn-Mong-MN' => [
-                'accounting_currency_pattern' => '¤#,##0.00',
-            ],
             'mni' => [
                 'numbering_system' => 'beng',
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'mni-Mtei' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'moh' => [
                 'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00',
             ],
@@ -1531,12 +1340,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'decimal_pattern' => '#,##,##0.###',
             ],
             'ms' => [],
-            'ms-Arab' => [],
-            'ms-Arab-BN' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'decimal_separator' => ',',
-                'grouping_separator' => '.',
-            ],
             'ms-BN' => [
                 'currency_pattern' => '¤ #,##0.00',
                 'decimal_separator' => ',',
@@ -1554,20 +1357,8 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'decimal_separator' => ',',
                 'grouping_separator' => '.',
             ],
-            'mus' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'mww' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'my' => [
                 'currency_pattern' => '#,##0.00 ¤',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'myv' => [
-                'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00',
             ],
             'mzn' => [
@@ -1618,7 +1409,7 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
             ],
             'no' => [
                 'percent_pattern' => '#,##0 %',
-                'currency_pattern' => '#,##0.00 ¤;-#,##0.00 ¤',
+                'currency_pattern' => '#,##0.00 ¤',
                 'accounting_currency_pattern' => '¤ #,##0.00;(¤ #,##0.00)',
                 'decimal_separator' => ',',
                 'grouping_separator' => ' ',
@@ -1629,24 +1420,11 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'accounting_currency_pattern' => '¤ #,##0.00',
                 'grouping_separator' => '،',
             ],
-            'nr' => [
-                'accounting_currency_pattern' => '¤#,##0.00',
-                'decimal_separator' => ',',
-                'grouping_separator' => ' ',
-            ],
             'nso' => [
                 'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤#,##0.00',
             ],
             'nus' => [],
-            'nv' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'ny' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'nyn' => [
                 'accounting_currency_pattern' => '¤#,##0.00',
             ],
@@ -1656,10 +1434,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'accounting_currency_pattern' => '#,##0.00¤',
                 'decimal_separator' => ',',
                 'grouping_separator' => ' ',
-            ],
-            'oka' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
             ],
             'om' => [
                 'accounting_currency_pattern' => '¤#,##0.00',
@@ -1672,10 +1446,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'accounting_currency_pattern' => '¤ #,##0.00',
                 'decimal_separator' => ',',
                 'grouping_separator' => ' ',
-            ],
-            'osa' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
             ],
             'pa' => [
                 'decimal_pattern' => '#,##,##0.###',
@@ -1693,20 +1463,8 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'minus_sign' => '‎-‎',
                 'percent_sign' => '٪',
             ],
-            'pap' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'pcm' => [
                 'accounting_currency_pattern' => '¤#,##0.00',
-            ],
-            'pi' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'pis' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
             ],
             'pl' => [
                 'currency_pattern' => '#,##0.00 ¤',
@@ -1759,14 +1517,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
             ],
             'raj' => [
                 'numbering_system' => 'deva',
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'rhg' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'rif' => [
                 'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00',
             ],
@@ -1838,16 +1588,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'decimal_separator' => ',',
                 'grouping_separator' => '.',
             ],
-            'sdh' => [
-                'numbering_system' => 'arab',
-                'currency_pattern' => '#,##0.00 ¤',
-                'accounting_currency_pattern' => '#,##0.00 ¤',
-                'decimal_separator' => '٫',
-                'grouping_separator' => '٬',
-                'plus_sign' => '؜+',
-                'minus_sign' => '؜-',
-                'percent_sign' => '٪؜',
-            ],
             'se' => [
                 'percent_pattern' => '#,##0 %',
                 'currency_pattern' => '#,##0.00 ¤',
@@ -1873,29 +1613,17 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'decimal_separator' => ',',
                 'grouping_separator' => '.',
             ],
-            'sgs' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'shn' => [
                 'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00',
             ],
             'si' => [],
-            'sid' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'sk' => [
                 'percent_pattern' => '#,##0 %',
                 'currency_pattern' => '#,##0.00 ¤',
                 'accounting_currency_pattern' => '#,##0.00 ¤;(#,##0.00 ¤)',
                 'decimal_separator' => ',',
                 'grouping_separator' => ' ',
-            ],
-            'skr' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
             ],
             'sl' => [
                 'percent_pattern' => '#,##0 %',
@@ -1905,24 +1633,12 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'grouping_separator' => '.',
                 'minus_sign' => '−',
             ],
-            'sma' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'smj' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'smn' => [
                 'percent_pattern' => '#,##0 %',
                 'currency_pattern' => '#,##0.00 ¤',
                 'accounting_currency_pattern' => '#,##0.00 ¤',
                 'decimal_separator' => ',',
                 'grouping_separator' => ' ',
-            ],
-            'sms' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
             ],
             'sn' => [],
             'so' => [],
@@ -1944,15 +1660,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'decimal_separator' => ',',
                 'grouping_separator' => '.',
             ],
-            'ss' => [
-                'accounting_currency_pattern' => '¤#,##0.00',
-                'decimal_separator' => ',',
-                'grouping_separator' => ' ',
-            ],
-            'ssy' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'st' => [
                 'accounting_currency_pattern' => '¤#,##0.00',
             ],
@@ -1960,10 +1667,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'accounting_currency_pattern' => '¤#,##0.00',
                 'decimal_separator' => ',',
                 'grouping_separator' => '.',
-            ],
-            'suz' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
             ],
             'suz-Sunu' => [
                 'currency_pattern' => '¤ #,##0.00',
@@ -2000,7 +1703,7 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
             'ta' => [
                 'decimal_pattern' => '#,##,##0.###',
                 'percent_pattern' => '#,##,##0%',
-                'currency_pattern' => '¤#,##,##0.00',
+                'currency_pattern' => '¤ #,##0.00',
             ],
             'ta-MY' => [
                 'currency_pattern' => '¤ #,##0.00',
@@ -2023,10 +1726,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
             'ti' => [
                 'accounting_currency_pattern' => '¤#,##0.00',
             ],
-            'tig' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'tk' => [
                 'percent_pattern' => '#,##0 %',
                 'currency_pattern' => '#,##0.00 ¤',
@@ -2036,7 +1735,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
             ],
             'tn' => [
                 'accounting_currency_pattern' => '¤#,##0.00',
-                'grouping_separator' => '\'',
             ],
             'tok' => [
                 'decimal_pattern' => '#,#0.###',
@@ -2045,28 +1743,10 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'decimal_separator' => ',',
                 'grouping_separator' => ' ',
             ],
-            'tpi' => [
-                'currency_pattern' => '#,##0.00 ¤',
-                'accounting_currency_pattern' => '#,##0.00 ¤',
-            ],
             'tr' => [
                 'percent_pattern' => '%#,##0',
                 'decimal_separator' => ',',
                 'grouping_separator' => '.',
-            ],
-            'trv' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'trw' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'ts' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-                'decimal_separator' => ',',
-                'grouping_separator' => ' ',
             ],
             'tt' => [
                 'percent_pattern' => '#,##0 %',
@@ -2081,8 +1761,8 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'grouping_separator' => ' ',
             ],
             'tyv' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
+                'currency_pattern' => '#,##0.00 ¤',
+                'accounting_currency_pattern' => '#,##0.00 ¤',
                 'grouping_separator' => ' ',
             ],
             'tzm' => [
@@ -2101,6 +1781,7 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
             'ur' => [
                 'plus_sign' => '‎+',
                 'minus_sign' => '‎-',
+                'percent_sign' => '٪',
             ],
             'ur-IN' => [
                 'numbering_system' => 'arabext',
@@ -2108,9 +1789,11 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
                 'grouping_separator' => '٬',
                 'plus_sign' => '‎+‎',
                 'minus_sign' => '‎-‎',
+                'percent_sign' => '٪',
             ],
             'uz' => [
                 'currency_pattern' => '#,##0.00 ¤',
+                'accounting_currency_pattern' => '#,##0.00¤;(#,##0.00¤)',
                 'decimal_separator' => ',',
                 'grouping_separator' => ' ',
             ],
@@ -2127,11 +1810,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
             'uz-Cyrl' => [
                 'currency_pattern' => '#,##0.00 ¤',
                 'accounting_currency_pattern' => '#,##0.00 ¤',
-                'decimal_separator' => ',',
-                'grouping_separator' => ' ',
-            ],
-            've' => [
-                'accounting_currency_pattern' => '¤#,##0.00',
                 'decimal_separator' => ',',
                 'grouping_separator' => ' ',
             ],
@@ -2156,23 +1834,11 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
             'vun' => [
                 'accounting_currency_pattern' => '¤#,##0.00',
             ],
-            'wa' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'wae' => [
                 'currency_pattern' => '¤ #,##0.00',
                 'accounting_currency_pattern' => '¤ #,##0.00',
                 'decimal_separator' => ',',
                 'grouping_separator' => '\'',
-            ],
-            'wal' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
-            'wbp' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
             ],
             'xh' => [
                 'accounting_currency_pattern' => '¤#,##0.00',
@@ -2219,10 +1885,6 @@ class NumberFormatRepository implements NumberFormatRepositoryInterface
             ],
             'zh' => [],
             'zh-Hant' => [],
-            'zh-Latn' => [
-                'currency_pattern' => '¤ #,##0.00',
-                'accounting_currency_pattern' => '¤ #,##0.00',
-            ],
             'zu' => [],
         ];
     }

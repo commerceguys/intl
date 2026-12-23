@@ -197,7 +197,6 @@ final class Locale
         'es-US' => 'es-419',
         'es-UY' => 'es-419',
         'es-VE' => 'es-419',
-        'ht' => 'fr-HT',
         'nb' => 'no',
         'nn' => 'no',
         'no-NO' => 'no',
