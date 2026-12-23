@@ -8,6 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - uses: php-actions/composer@v6
+        with:
+          php_extensions: mbstring
 
       - name: PHPUnit Tests PHP 8.1
         uses: php-actions/phpunit@master
