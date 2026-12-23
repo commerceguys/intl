@@ -52,7 +52,6 @@ final class LanguageRepositoryTest extends TestCase
         $languageRepository = new LanguageRepository('de', 'en', 'vfs://resources/language/');
         $reflectedLanguageRepository = new \ReflectionObject($languageRepository);
         $reflectedDefinitionPath = $reflectedLanguageRepository->getProperty('definitionPath');
-        $reflectedDefinitionPath->setAccessible(true);
         $this->assertEquals('vfs://resources/language/', $reflectedDefinitionPath->getValue($languageRepository));
 
         return $languageRepository;

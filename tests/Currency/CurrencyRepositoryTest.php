@@ -64,7 +64,6 @@ final class CurrencyRepositoryTest extends TestCase
         $currencyRepository = new CurrencyRepository('de', 'en', 'vfs://resources/currency/');
         $reflectedCurrencyRepository = new \ReflectionObject($currencyRepository);
         $reflectedDefinitionPath = $reflectedCurrencyRepository->getProperty('definitionPath');
-        $reflectedDefinitionPath->setAccessible(true);
         $this->assertEquals('vfs://resources/currency/',  $reflectedDefinitionPath->getValue($currencyRepository));
 
         return $currencyRepository;
