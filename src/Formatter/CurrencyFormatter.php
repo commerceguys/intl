@@ -118,7 +118,8 @@ class CurrencyFormatter implements CurrencyFormatterInterface
         } else {
             // No symbol should be displayed. Remove leftover whitespace.
             $number = str_replace('¤', '', $number);
-            $number = trim($number, " \xC2\xA0");
+            // Not trim(), which works on bytes and can cut multibyte digits.
+            $number = preg_replace('/^\s+|\s+$/u', '', $number);
         }
 
         return $number;

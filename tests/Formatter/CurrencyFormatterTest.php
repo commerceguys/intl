@@ -105,6 +105,21 @@ final class CurrencyFormatterTest extends TestCase
     /**
      * @covers ::format
      */
+    public function testFormatWithoutCurrency()
+    {
+        $formatter = new CurrencyFormatter(new NumberFormatRepository(), new CurrencyRepository(), [
+            'currency_display' => 'none',
+        ]);
+        // The last byte of the Arabic zero is also the last byte of a
+        // non-breaking space, and must not be removed.
+        $this->assertSame("\u{200F}٥٫٠٠", $formatter->format('5', 'USD', ['locale' => 'ar-EG']));
+        // Narrow non-breaking spaces are removed too.
+        $this->assertSame('5,00', $formatter->format('5', 'USD', ['locale' => 'vec']));
+    }
+
+    /**
+     * @covers ::format
+     */
     public function testAdvancedFormat()
     {
         $formatter = new CurrencyFormatter(new NumberFormatRepository(), new CurrencyRepository(), [
