@@ -52,6 +52,21 @@ final class CalculatorTest extends TestCase
         $this->assertEquals('4', Calculator::floor('4.8'));
         $this->assertEquals('-5', Calculator::floor('-4.8'));
 
+        // Whole numbers must be returned unchanged.
+        foreach (['5', '5.00', '0', '-5', '-5.00'] as $number) {
+            $this->assertSame(bcadd($number, '0', 0), Calculator::ceil($number));
+            $this->assertSame(bcadd($number, '0', 0), Calculator::floor($number));
+        }
+        $this->assertEquals('0', Calculator::ceil('-0.5'));
+        $this->assertEquals('-1', Calculator::floor('-0.5'));
+        $this->assertEquals('1', Calculator::ceil('0.5'));
+        $this->assertEquals('0', Calculator::floor('0.5'));
+        $this->assertEquals('6', Calculator::ceil('5.0000001'));
+        $this->assertEquals('-6', Calculator::floor('-5.0000001'));
+
+        // assertSame() because '.50' and '.5' are loosely equal.
+        $this->assertSame('.5', Calculator::trim('.50'));
+
         $rounding_data = [
             ['1.95583', 2, PHP_ROUND_HALF_UP, '1.96'],
             ['9.4', 0, PHP_ROUND_HALF_UP, '9'],
