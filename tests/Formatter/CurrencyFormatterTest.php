@@ -226,6 +226,13 @@ final class CurrencyFormatterTest extends TestCase
             ['en', 'USD', '-$1,059.59', '-1059.59'],
             ['en', 'USD', '($1,059.59)', '-1059.59'],
             ['bn', 'BND', '৫,০০,১০০.০৫BND', '500100.05'],
+            // The patterns of right-to-left locales contain direction marks.
+            ['ar', 'USD', "\u{200f}1,230.99\u{a0}US$", '1230.99'],
+            ['ar', 'USD', "\u{200f}\u{200e}-1,230.99\u{a0}US$", '-1230.99'],
+            ['ar', 'USD', "(\u{61c}1,230.99US$)", '-1230.99'],
+            ['ar-EG', 'EGP', "\u{61c}-\u{200f}١٬٢٣٠٫٩٩\u{a0}ج.م.\u{200f}", '-1230.99'],
+            ['fa', 'EUR', "\u{200e}€۱٬۲۳۰٫۹۹", '1230.99'],
+            ['he', 'ILS', "\u{200f}1,230.99\u{a0}\u{200f}₪", '1230.99'],
         ];
     }
 }
