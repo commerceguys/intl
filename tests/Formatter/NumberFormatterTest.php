@@ -177,6 +177,7 @@ final class NumberFormatterTest extends TestCase
             ['en', '-1,059.59', '-1059.59'],
             ['en', '50%', '0.5'],
             ['bn', '৫,০০,১০০.০৫', '500100.05'],
+            ['oc', "50\u{202f}%", '0.5'],
         ];
     }
 }

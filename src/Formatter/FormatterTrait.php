@@ -145,10 +145,15 @@ trait FormatterTrait
     {
         // Convert localized symbols back to their original form.
         $replacements = array_flip($this->getLocalizedSymbols($numberFormat));
-        // Strip whitespace (spaces and non-breaking spaces).
+        // Strip whitespace (spaces and non-breaking spaces), and the invisible
+        // direction marks used by the patterns of right-to-left locales.
         $replacements += [
             ' ' => '',
             chr(0xC2) . chr(0xA0) => '',
+            "\u{202f}" => '',
+            "\u{200e}" => '',
+            "\u{200f}" => '',
+            "\u{61c}" => '',
         ];
         $numberingSystem = $numberFormat->getNumberingSystem();
         if (isset($this->digits[$numberingSystem])) {
