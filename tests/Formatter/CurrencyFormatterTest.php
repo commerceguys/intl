@@ -73,6 +73,10 @@ final class CurrencyFormatterTest extends TestCase
         $formatter = new CurrencyFormatter(new NumberFormatRepository(), new CurrencyRepository());
         $formattedNumber = $formatter->format(12.34, 'USD');
         $this->assertSame('$12.34', $formattedNumber);
+
+        // Small and large floats become strings with an exponent.
+        $formattedNumber = $formatter->format((string) (0.1 + 0.2 - 0.3), 'USD');
+        $this->assertSame('$0.00', $formattedNumber);
     }
 
     /**
