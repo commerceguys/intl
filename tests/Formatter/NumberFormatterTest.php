@@ -71,6 +71,12 @@ final class NumberFormatterTest extends TestCase
         $formatter = new NumberFormatter(new NumberFormatRepository());
         $formattedNumber = $formatter->format(12.34);
         $this->assertSame('12.34', $formattedNumber);
+
+        // Small and large floats become strings with an exponent.
+        $formattedNumber = $formatter->format((string) 0.00001, ['maximum_fraction_digits' => 5]);
+        $this->assertSame('0.00001', $formattedNumber);
+        $formattedNumber = $formatter->format((string) 1e15);
+        $this->assertSame('1,000,000,000,000,000', $formattedNumber);
     }
 
     /**

@@ -26,8 +26,8 @@ final class Calculator
      */
     public static function add(string $first_number, string $second_number, int $scale = 6): string
     {
-        self::assertNumberFormat($first_number);
-        self::assertNumberFormat($second_number);
+        $first_number = self::toDecimal($first_number);
+        $second_number = self::toDecimal($second_number);
         $result = bcadd($first_number, $second_number, $scale);
 
         return self::trim($result);
@@ -46,8 +46,8 @@ final class Calculator
      */
     public static function subtract(string $first_number, string $second_number, int $scale = 6): string
     {
-        self::assertNumberFormat($first_number);
-        self::assertNumberFormat($second_number);
+        $first_number = self::toDecimal($first_number);
+        $second_number = self::toDecimal($second_number);
         $result = bcsub($first_number, $second_number, $scale);
 
         return self::trim($result);
@@ -66,8 +66,8 @@ final class Calculator
      */
     public static function multiply(string $first_number, string $second_number, int $scale = 6): string
     {
-        self::assertNumberFormat($first_number);
-        self::assertNumberFormat($second_number);
+        $first_number = self::toDecimal($first_number);
+        $second_number = self::toDecimal($second_number);
         $result = bcmul($first_number, $second_number, $scale);
 
         return self::trim($result);
@@ -86,8 +86,8 @@ final class Calculator
      */
     public static function divide(string $first_number, string $second_number, int $scale = 6): string
     {
-        self::assertNumberFormat($first_number);
-        self::assertNumberFormat($second_number);
+        $first_number = self::toDecimal($first_number);
+        $second_number = self::toDecimal($second_number);
         $result = bcdiv($first_number, $second_number, $scale);
 
         return self::trim($result);
@@ -102,7 +102,7 @@ final class Calculator
      */
     public static function ceil(string $number): string
     {
-        self::assertNumberFormat($number);
+        $number = self::toDecimal($number);
         $result = bcadd($number, '0', 0);
         // Compare at the input's full precision, not the default scale.
         if (bccomp($number, $result, strlen($number)) == 1) {
@@ -121,7 +121,7 @@ final class Calculator
      */
     public static function floor(string $number): string
     {
-        self::assertNumberFormat($number);
+        $number = self::toDecimal($number);
         $result = bcadd($number, '0', 0);
         // Compare at the input's full precision, not the default scale.
         if (bccomp($number, $result, strlen($number)) == -1) {
@@ -149,7 +149,7 @@ final class Calculator
      */
     public static function round(string $number, int $precision = 0, int $mode = PHP_ROUND_HALF_UP): string
     {
-        self::assertNumberFormat($number);
+        $number = self::toDecimal($number);
         if (!is_numeric($precision) || $precision < 0) {
             throw new \InvalidArgumentException('The provided precision should be a positive number');
         }
@@ -206,8 +206,8 @@ final class Calculator
      */
     public static function compare(string $first_number, string $second_number, int $scale = 6): int
     {
-        self::assertNumberFormat($first_number);
-        self::assertNumberFormat($second_number);
+        $first_number = self::toDecimal($first_number);
+        $second_number = self::toDecimal($second_number);
         return bccomp($first_number, $second_number, $scale);
     }
 
@@ -232,6 +232,46 @@ final class Calculator
         }
 
         return $number;
+    }
+
+    /**
+     * Writes the given numeric string as a plain decimal number.
+     *
+     * PHP converts small and large floats to strings with an exponent, e.g.
+     * "1.0E-5". Such strings are numeric, but bcmath doesn't accept them.
+     *
+     * @param string $number The number.
+     *
+     * @return string The number, without an exponent and surrounding whitespace.
+     *
+     * @throws \InvalidArgumentException
+     */
+    public static function toDecimal(string $number): string
+    {
+        self::assertNumberFormat($number);
+        $number = \trim($number);
+        if (!preg_match('/^([+-]?)(\d*)\.?(\d*)e([+-]?\d+)$/i', $number, $matches)) {
+            return $number;
+        }
+        [, $sign, $major, $minor, $exponent] = $matches;
+        $exponent = (int) $exponent;
+        // The exponents of floats are between -324 and 308.
+        if (abs($exponent) > 400) {
+            throw new \InvalidArgumentException(sprintf('The exponent of the provided value "%s" is out of range.', $number));
+        }
+
+        // Move the decimal point.
+        if ($exponent >= 0) {
+            $minor = str_pad($minor, $exponent, '0');
+            $major .= substr($minor, 0, $exponent);
+            $minor = substr($minor, $exponent);
+        } else {
+            $major = str_pad($major, -$exponent, '0', STR_PAD_LEFT);
+            $minor = substr($major, $exponent) . $minor;
+            $major = substr($major, 0, $exponent);
+        }
+
+        return $sign . ($major === '' ? '0' : $major) . ($minor === '' ? '' : '.' . $minor);
     }
 
   /**

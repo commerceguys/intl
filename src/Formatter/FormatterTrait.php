@@ -50,6 +50,7 @@ trait FormatterTrait
     protected function formatNumber(string $number, NumberFormat $numberFormat, array $options = []): string
     {
         $parsedPattern = $this->getParsedPattern($numberFormat, $options['style']);
+        $number = Calculator::toDecimal($number);
         // Start by rounding the number, if rounding is enabled.
         if (is_int($options['rounding_mode'])) {
             $number = Calculator::round($number, $options['maximum_fraction_digits'], $options['rounding_mode']);

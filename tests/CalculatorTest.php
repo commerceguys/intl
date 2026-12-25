@@ -40,6 +40,62 @@ final class CalculatorTest extends TestCase
     }
 
     /**
+     * @covers ::toDecimal
+     *
+     * @dataProvider decimalProvider
+     */
+    public function testToDecimal($number, $expectedNumber)
+    {
+        $this->assertSame($expectedNumber, Calculator::toDecimal($number));
+    }
+
+    /**
+     * Provides numeric strings and their plain decimal form.
+     */
+    public static function decimalProvider()
+    {
+        return [
+            ['1230.99', '1230.99'],
+            ['-.5', '-.5'],
+            [' 5 ', '5'],
+            ['1.0E-5', '0.000010'],
+            ['-1.0E-5', '-0.000010'],
+            ['1.234e-2', '0.01234'],
+            ['123.4E-1', '12.34'],
+            ['1.0E+15', '1000000000000000'],
+            ['1.23456E+3', '1234.56'],
+            ['+1e3', '+1000'],
+            ['.5e1', '5'],
+            ['5.e0', '5'],
+        ];
+    }
+
+    /**
+     * @covers ::toDecimal
+     */
+    public function testToDecimalWithHugeExponent()
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        Calculator::toDecimal('1e1000000000');
+    }
+
+    /**
+     * @covers ::add
+     * @covers ::multiply
+     * @covers ::compare
+     * @covers ::ceil
+     * @covers ::round
+     */
+    public function testExponents()
+    {
+        $this->assertSame('1.00001', Calculator::add('1', '1.0E-5'));
+        $this->assertSame('2000', Calculator::multiply('1e3', '2'));
+        $this->assertSame(1, Calculator::compare('1.0E+15', '1'));
+        $this->assertSame('1', Calculator::ceil('1.0E-5'));
+        $this->assertSame('0.02', Calculator::round('1.5E-2', 2));
+    }
+
+    /**
     * @covers ::ceil
     * @covers ::floor
     * @covers ::round
