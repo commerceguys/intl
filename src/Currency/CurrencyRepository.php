@@ -96,6 +96,9 @@ class CurrencyRepository implements CurrencyRepositoryInterface
         $locale = $locale ?: $this->defaultLocale;
         $locale = Locale::resolve($this->availableLocales, $locale, $this->fallbackLocale);
         $definitions = $this->loadDefinitions($locale);
+        if (!isset($definitions[$currencyCode])) {
+            throw new UnknownCurrencyException($currencyCode);
+        }
         $currency = new Currency([
             'currency_code' => $currencyCode,
             'numeric_code' => $baseDefinitions[$currencyCode][0],
