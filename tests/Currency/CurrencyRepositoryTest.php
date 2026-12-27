@@ -122,6 +122,21 @@ final class CurrencyRepositoryTest extends TestCase
 
     /**
      * @covers ::get
+     * @covers ::loadDefinitions
+     *
+     * @uses \CommerceGuys\Intl\Locale
+     *
+     * @depends testConstructor
+     */
+    public function testGetMissingTranslation($currencyRepository)
+    {
+        // EUR has a base definition but is absent from the test locale.
+        $this->expectException(UnknownCurrencyException::class);
+        $currencyRepository->get('EUR', 'de');
+    }
+
+    /**
+     * @covers ::get
      *
      * @uses \CommerceGuys\Intl\Currency\Currency
      * @uses \CommerceGuys\Intl\Locale
