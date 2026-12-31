@@ -142,6 +142,57 @@ final class CurrencyRepositoryTest extends TestCase
     }
 
     /**
+     * @covers ::get
+     * @covers ::getAll
+     * @covers ::loadDefinitions
+     *
+     * @uses \CommerceGuys\Intl\Currency\Currency
+     * @uses \CommerceGuys\Intl\Locale
+     *
+     * @dataProvider regionalSymbolProvider
+     */
+    public function testRegionalSymbols($locale, $currencyCode, $expectedSymbol, $parentLocale, $parentSymbol)
+    {
+        $currencyRepository = new CurrencyRepository();
+        $currency = $currencyRepository->get($currencyCode, $locale);
+        $parentCurrency = $currencyRepository->get($currencyCode, $parentLocale);
+        $this->assertSame($expectedSymbol, $currency->getSymbol());
+        $this->assertSame($expectedSymbol, $currencyRepository->getAll($locale)[$currencyCode]->getSymbol());
+        $this->assertSame($parentSymbol, $parentCurrency->getSymbol());
+        $this->assertSame($parentCurrency->getName(), $currency->getName());
+    }
+
+    /**
+     * Provides locales with the same currency names as their parent, but a different symbol.
+     */
+    public static function regionalSymbolProvider(): array
+    {
+        return [
+            ['en-NZ', 'NZD', '$', 'en-001', 'NZ$'],
+            ['en-ZA', 'ZAR', 'R', 'en-001', 'ZAR'],
+            ['es-AR', 'ARS', '$', 'es-419', 'ARS'],
+            ['es-CO', 'COP', '$', 'es-419', 'COP'],
+            ['fr-TN', 'TND', 'DT', 'fr', 'TND'],
+            // Aliased to zh-Hans-SG.
+            ['zh-SG', 'SGD', '$', 'zh', 'SGD'],
+        ];
+    }
+
+    /**
+     * @covers ::get
+     *
+     * @uses \CommerceGuys\Intl\Currency\Currency
+     * @uses \CommerceGuys\Intl\Locale
+     */
+    public function testInvisibleSymbols()
+    {
+        // CLDR has a zero width space as the CVE symbol in these locales.
+        $currencyRepository = new CurrencyRepository();
+        $this->assertSame('CVE', $currencyRepository->get('CVE', 'kea')->getSymbol());
+        $this->assertSame('CVE', $currencyRepository->get('CVE', 'pt-CV')->getSymbol());
+    }
+
+    /**
      * @covers ::getAll
      * @covers ::loadDefinitions
      *
