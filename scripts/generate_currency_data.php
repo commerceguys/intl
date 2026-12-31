@@ -157,8 +157,9 @@ function generate_localizations(array $baseData)
                     'name' => $currencyName,
                 ];
                 // Decrease the dataset size by exporting the symbol only if it's
-                // different from the currency code.
-                if (isset($currency['symbol']) && $currency['symbol'] != $currencyCode) {
+                // different from the currency code. Skip the zero width space, CLDR
+                // uses it when the "$" is the decimal separator (e.g. 1$50 in pt-CV).
+                if (isset($currency['symbol']) && !in_array($currency['symbol'], [$currencyCode, "\u{200B}"])) {
                     $localizations[$locale][$currencyCode]['symbol'] = $currency['symbol'];
                 }
             }
@@ -189,8 +190,9 @@ function filter_duplicate_localizations(array $localizations)
     foreach ($localizations as $locale => $localizedCurrencies) {
         if ($parentLocale = \CommerceGuys\Intl\Locale::getParent($locale)) {
             $parentCurrencies = isset($localizations[$parentLocale]) ? $localizations[$parentLocale] : [];
-            $diff = array_udiff($localizedCurrencies, $parentCurrencies, function ($first, $second) {
-                return ($first['name'] == $second['name']) ? 0 : 1;
+            // Compare the symbols too, "en-ZA" and "en-001" only differ in those.
+            $diff = array_udiff_assoc($localizedCurrencies, $parentCurrencies, function ($first, $second) {
+                return ($first == $second) ? 0 : 1;
             });
 
             if (empty($diff)) {

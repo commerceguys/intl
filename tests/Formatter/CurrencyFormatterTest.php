@@ -213,6 +213,8 @@ final class CurrencyFormatterTest extends TestCase
             ['fr-CH', 'CHF', 'standard', '-1000.02', '-1\'000.02 CHF'],
             // HUF is displayed without decimals.
             ['hu', 'HUF', 'standard', '9505', "9\u{a0}505\u{a0}Ft"],
+            ['en-NZ', 'NZD', 'standard', '1234.50', '$1,234.50'],
+            ['en-NZ', 'NZD', 'accounting', '-1234.50', '($1,234.50)'],
         ];
     }
 
